@@ -64,7 +64,7 @@ Zolang een normtijd ontbreekt, kan een issue met die eenheid niet objectief word
 ## 5. Controleregels
 Dit zijn voorstellen uit het besluitpakket dat Jeroen nog moet beoordelen.
 - Controleer **vóór elke implementatiesessie** het cumulatieve geloggde budget van de **actieve fase** tegen de originele schatting van die fase.
-- **Ontbrekende of nul-schatting:** de terugvalwaarde is 5 minuten (5/60 uur). Na 5 minuten is dus **100%** bereikt en volgen direct de stappen van de 100%-drempel hieronder, met de 150%-deadline op 7,5 minuten. Zo verbruiken ongeschatte issues niet ongemerkt uren; maak zo snel mogelijk een formele schatting.
+- **Ontbrekende of nul-schatting (alleen een nog niet gestarte fase of een issue):** de terugvalwaarde is 5 minuten (5/60 uur). Voor een actieve of afgeronde fase geldt dit niet: daar blijft de `Originele schatting` ongewijzigd en zijn de controledrempels buiten werking tot Jeroen akkoord geeft op een formele prognose (paragraaf 4, punt 7). Bij een nog niet gestarte fase is na 5 minuten dus **100%** bereikt en volgen direct de stappen van de 100%-drempel hieronder, met de 150%-deadline op 7,5 minuten. Zo verbruiken ongeschatte issues niet ongemerkt uren; maak zo snel mogelijk een formele schatting.
 - Passief wachten is geen effort.
 - **Drempels per fase** (alle drempels zijn uren van de ureninschatting van de actieve fase, geen kalenderdata):
   - **67% (2/3):**
