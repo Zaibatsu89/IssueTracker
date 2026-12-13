@@ -59,7 +59,7 @@ Zolang een normtijd ontbreekt, kan een issue met die eenheid niet objectief word
 4. De `Originele schatting` van een **actieve of afgeronde fase** wijzig je nooit. Daarop gelden de controledrempels uit paragraaf 5.
 5. Na afronding van een fase worden alle **nog niet gestarte fases** opnieuw ingeschat op basis van nieuw inzicht en gewijzigde volumes. Die herziene inschatting komt in de `Originele schatting` van die fase **voordat** de fase opent. De eerdere totaalprognose blijft als referentie bewaard in een commentaar.
 6. Een herziene prognose staat apart (commentaar) en wordt pas opgevoerd na akkoord. Dat geldt voor een restinschatting (gespendeerd + geschatte resttijd, bijvoorbeeld bij 67%) en voor een prognose na een daadwerkelijk opgetreden risico.
-7. **Ontbrekende of nul-schatting:** een fase of issue zonder schatting of met waarde `0` krijgt een vervangende `Originele schatting` van **5 minuten (0,08 uur)**. Dit is een terugvalregel, geen schatting: een issue met componenten zonder normtijd kan niet objectief volgens paragraaf 3 worden geschat, en komt een issue toch met `0` of zonder waarde binnen, dan geldt automatisch deze regel.
+7. **Ontbrekende of nul-schatting:** een **nog niet gestarte** fase of een issue zonder schatting of met waarde `0` krijgt een vervangende `Originele schatting` van **5 minuten (0,08 uur)**. Dit is een terugvalregel, geen schatting: een issue met componenten zonder normtijd kan niet objectief volgens paragraaf 3 worden geschat, en komt een issue toch met `0` of zonder waarde binnen, dan geldt automatisch deze regel. Is een fase al actief of afgerond, dan blijft de `Originele schatting` ongewijzigd (regel 4): leg de ontbrekende schatting dan vast als commentaar en laat de controledrempels uit paragraaf 5 buiten werking tot Jeroen akkoord geeft op een formele prognose.
 
 ## 5. Controleregels
 Dit zijn voorstellen uit het besluitpakket dat Jeroen nog moet beoordelen.
@@ -141,7 +141,7 @@ Voorbeeld: handleiding en uitbreiding van geautomatiseerde tests voor de Efficie
 ## 8. Checklist voor de schatter
 - [ ] Het issue is opgedeeld in fases en deelproducten met meetbaar volume.
 - [ ] Elke eenheid heeft een normtijd uit paragraaf 3 (geen lege normtijd).
-- [ ] Een ontbrekende of nul-schatting is vervangen door de terugvalwaarde van 5 minuten (0,08 uur).
+- [ ] Een ontbrekende of nul-schatting van een nog niet gestarte fase of een issue is vervangen door de terugvalwaarde van 5 minuten (0,08 uur); bij een actieve of afgeronde fase is de `Originele schatting` ongewijzigd en staat de ontbrekende schatting als commentaar.
 - [ ] Subtotalen zijn herberekend en opgeteld.
 - [ ] De overhead van 20% is toegepast over de productietijd.
 - [ ] Risico-uren staan apart en niet in de Originele schatting.
