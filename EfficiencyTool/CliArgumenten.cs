@@ -2,7 +2,7 @@ namespace EfficiencyTool;
 
 /// <summary>Resultaat van het parsen van de commandoregel.</summary>
 /// <param name="OpslagPad">Pad van het JSON-opslagbestand.</param>
-/// <param name="Commando">Kleine letters: start, afmelden, lijst, of null als er geen subcommando is.</param>
+/// <param name="Commando">Kleine letters: start, afmelden, lijst, rapport, of null als er geen subcommando is.</param>
 /// <param name="RestArgs">Argumenten na het commando (bij afmelden: de optionele Jira-key).</param>
 public sealed record GeparseerdeArgumenten(string OpslagPad, string? Commando, IReadOnlyList<string> RestArgs);
 
@@ -36,7 +36,7 @@ public static class CliArgumenten
 
         string eerste = overig[0];
 
-        if (string.Equals(eerste, "start", StringComparison.OrdinalIgnoreCase) || string.Equals(eerste, "lijst", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(eerste, "start", StringComparison.OrdinalIgnoreCase) || string.Equals(eerste, "lijst", StringComparison.OrdinalIgnoreCase) || string.Equals(eerste, "rapport", StringComparison.OrdinalIgnoreCase))
         {
             if (overig.Count > 1)
                 throw new ArgumentException($"Onbekende optie of commando: {overig[1]}");

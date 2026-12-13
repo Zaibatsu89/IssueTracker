@@ -205,6 +205,11 @@ is, ten opzichte van de gemiddelde programmeur.
    afmeldtijd en het werkrooster (ma, di, do, vr 09:00-12:30 en 13:00-15:30). Daarna vraagt de tool de **extra uren**.
 3. `lijst`: toont openstaande items. Opslag-, JSON- en argumentfouten worden net
    als bij `start` en `afmelden` als `Fout: <melding>` getoond met exitcode 1.
+4. `rapport`: toont per afgemeld item de schatting, de werkelijke effort, het
+   verschil en de verhouding werkelijk/schatting (1,00x = precies geschat; >1 =
+   onderschat), plus een totaalregel, zodat schattingen kalibreren. Openstaande
+   items worden alleen geteld. Bij overlappende items kunnen roosteruren in het
+   totaal dubbel meetellen. Fouten: `Fout: <melding>` met exitcode 1.
 
 - **Factor 1** = (schatting × 5/3) / effort.
 - **Factor 2 (incl. extra uren)** = (schatting × 5/3) / (effort + extra uren).
@@ -231,6 +236,7 @@ is, ten opzichte van de gemiddelde programmeur.
 dotnet run --project EfficiencyTool -- start         # item starten
 dotnet run --project EfficiencyTool -- afmelden ABC-123
 dotnet run --project EfficiencyTool -- lijst
+dotnet run --project EfficiencyTool -- rapport       # schatting vs werkelijk
 
 # Bouwen en testen (rechtstreeks via de xUnit v3-executable; 'dotnet test' faalt lokaal onder preview-SDK 11)
 dotnet build EfficiencyTool.slnx

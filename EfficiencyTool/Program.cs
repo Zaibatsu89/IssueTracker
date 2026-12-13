@@ -25,8 +25,11 @@ switch (cli.Commando)
     case "lijst":
         VoerLijstUit(cli.OpslagPad);
         return;
+    case "rapport":
+        VoerRapportUit(cli.OpslagPad);
+        return;
     default:
-        Console.WriteLine("Gebruik: EfficiencyTool start | afmelden [key] | lijst [--bestand <pad>]");
+        Console.WriteLine("Gebruik: EfficiencyTool start | afmelden [key] | lijst | rapport [--bestand <pad>]");
         Environment.ExitCode = 1;
         return;
 }
@@ -155,6 +158,20 @@ partial class Program
             Console.WriteLine("Openstaande items:");
             foreach (WerkItem item in open)
                 Console.WriteLine($"  {item.Key}: schatting {F(item.SchattingUren)} uur, start {item.Start:yyyy-MM-dd HH:mm}");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or ArgumentException or JsonException or UnauthorizedAccessException)
+        {
+            Console.WriteLine($"Fout: {ex.Message}");
+            Environment.ExitCode = 1;
+        }
+    }
+
+    /// <summary>Toont schatting versus werkelijk per afgemeld item en in totaal; meldt verwachte fouten als <c>Fout: ...</c> met exitcode 1.</summary>
+    internal static void VoerRapportUit(string pad)
+    {
+        try
+        {
+            Console.WriteLine(Rapport.Bouw(ItemRegistratie.LaadAlles(pad)));
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or ArgumentException or JsonException or UnauthorizedAccessException)
         {
