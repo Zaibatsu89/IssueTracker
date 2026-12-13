@@ -38,7 +38,8 @@ public static class Rapport
 
     private static string Regel(string label, double schatting, double effort)
     {
-        double verschil = effort - schatting;
+        // Eerst afronden: het teken en de weergave moeten van dezelfde (afgeronde) waarde komen, anders ontstaat "-0" of "+0".
+        double verschil = Math.Round(effort - schatting, 5, MidpointRounding.AwayFromZero) + 0.0;
         string verhouding = schatting > 0.0
             ? Math.Round(effort / schatting, 2, MidpointRounding.AwayFromZero).ToString("0.00", CultureInfo.InvariantCulture) + "x"
             : "-";

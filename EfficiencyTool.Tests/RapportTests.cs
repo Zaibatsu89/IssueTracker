@@ -38,6 +38,17 @@ public class RapportTests
         Assert.Contains("Nog openstaand: 1", tekst);
     }
 
+    [Theory]
+    [InlineData(2.000001, 2.0)]
+    [InlineData(1.999999, 2.0)]
+    public void Bouw_toont_nul_zonder_teken_bij_verschil_dat_naar_nul_afrondt(double schatting, double effort)
+    {
+        string tekst = Rapport.Bouw([Afgerond("ABC-1", schatting, effort)]);
+
+        Assert.DoesNotContain("-0 ", tekst);
+        Assert.DoesNotContain("+0 ", tekst);
+    }
+
     [Fact]
     public void VoerRapportUit_leest_opslag_en_toont_totaal()
     {
