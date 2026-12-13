@@ -59,12 +59,12 @@ Zolang een normtijd ontbreekt, kan een issue met die eenheid niet objectief word
 4. De `Originele schatting` van een **actieve of afgeronde fase** wijzig je nooit. Daarop gelden de controledrempels uit paragraaf 5.
 5. Na afronding van een fase worden alle **nog niet gestarte fases** opnieuw ingeschat op basis van nieuw inzicht en gewijzigde volumes. Die herziene inschatting komt in de `Originele schatting` van die fase **voordat** de fase opent. De eerdere totaalprognose blijft als referentie bewaard in een commentaar.
 6. Een herziene prognose staat apart (commentaar) en wordt pas opgevoerd na akkoord. Dat geldt voor een restinschatting (gespendeerd + geschatte resttijd, bijvoorbeeld bij 67%) en voor een prognose na een daadwerkelijk opgetreden risico.
-7. **Ontbrekende of nul-schatting:** een **nog niet gestarte** fase of een issue zonder schatting of met waarde `0` krijgt een vervangende `Originele schatting` van **5 minuten (0,08 uur)**. Dit is een terugvalregel, geen schatting: een issue met componenten zonder normtijd kan niet objectief volgens paragraaf 3 worden geschat, en komt een issue toch met `0` of zonder waarde binnen, dan geldt automatisch deze regel. Is een fase al actief of afgerond, dan blijft de `Originele schatting` ongewijzigd (regel 4): leg de ontbrekende schatting dan vast als commentaar en laat de controledrempels uit paragraaf 5 buiten werking tot Jeroen akkoord geeft op een formele prognose.
+7. **Ontbrekende of nul-schatting:** een **nog niet gestarte** fase of een issue zonder schatting of met waarde `0` krijgt een vervangende `Originele schatting` van **5 minuten (5/60 uur)**. Dit is een terugvalregel, geen schatting: een issue met componenten zonder normtijd kan niet objectief volgens paragraaf 3 worden geschat, en komt een issue toch met `0` of zonder waarde binnen, dan geldt automatisch deze regel. Is een fase al actief of afgerond, dan blijft de `Originele schatting` ongewijzigd (regel 4): leg de ontbrekende schatting dan vast als commentaar en laat de controledrempels uit paragraaf 5 buiten werking tot Jeroen akkoord geeft op een formele prognose.
 
 ## 5. Controleregels
 Dit zijn voorstellen uit het besluitpakket dat Jeroen nog moet beoordelen.
 - Controleer **vóór elke implementatiesessie** het cumulatieve geloggde budget van de **actieve fase** tegen de originele schatting van die fase.
-- **Ontbrekende of nul-schatting:** de terugvalwaarde is 5 minuten (0,08 uur). Na 5 minuten is dus **100%** bereikt en volgen direct de stappen van de 100%-drempel hieronder, met de 150%-deadline op 7,5 minuten. Zo verbruiken ongeschatte issues niet ongemerkt uren; maak zo snel mogelijk een formele schatting.
+- **Ontbrekende of nul-schatting:** de terugvalwaarde is 5 minuten (5/60 uur). Na 5 minuten is dus **100%** bereikt en volgen direct de stappen van de 100%-drempel hieronder, met de 150%-deadline op 7,5 minuten. Zo verbruiken ongeschatte issues niet ongemerkt uren; maak zo snel mogelijk een formele schatting.
 - Passief wachten is geen effort.
 - **Drempels per fase** (alle drempels zijn uren van de ureninschatting van de actieve fase, geen kalenderdata):
   - **67% (2/3):**
@@ -89,13 +89,13 @@ Na afmelden vergelijkt de EfficiencyTool schatting en werkelijke effort:
 - **Factor 2:** `(schatting x 5/3) / (effort + extra uren)`, waarbij extra uren uren boven 6 per dag zijn, bovenop de effort.
 - Beide factoren worden afgerond op 5 decimalen. Een factor van `0,33333` of hoger heet "Programmeur"; lager heet "Lopende band werk".
 - `schatting` is de `Originele schatting` uit Jira (basisinspanning).
-- De effort bij afmelden is gelijk aan de roosteruren: ma, di, do en vr 09:00-12:30 en 13:00-15:30 (max. 6 uur per dag, 24 uur per week). Feestdagen worden niet uitgesloten. Zie de sectie over de EfficiencyTool in de `README.md` in de repo-root.
+- De effort bij afmelden is gelijk aan de roosteruren: ma, di, do en vr 09:00-12:30 en 13:00-15:30 (max. 6 uur per dag, 24 uur per week). Feestdagen worden niet uitgesloten. Roosteruren omvatten ook passieve wachttijd (bijvoorbeeld op een review), die volgens paragraaf 2 en 5 geen effort is: de gemeten factor wijkt daardoor af van de effort-definitie van deze methode en dit verschil wordt geaccepteerd. Zie de sectie over de EfficiencyTool in de `README.md` in de repo-root.
 
 Na afloop van een fase zijn er twee aparte feedbacklussen:
 - **Direct, voor dit issue:** nieuw inzicht in resterend werkvolume of complexiteit stuurt de herinschatting van de nog niet gestarte fases (paragraaf 4).
 - **Methode-breed, na meerdere issues:** structurele afwijkingen van de factor ten opzichte van `0,33333` worden gebruikt om de startwaarden in de normtijdtabel (paragraaf 3) en de overhead bij te stellen. Een enkele afwijking is geen bewijs.
 
-**Terugvalschatting:** de 5 minuten (0,08 uur) voorkomt een schatting van `0` in de factorberekening. Elke noemenswaardige tijdsbesteding zonder formele schatting verschijnt daardoor direct als sterke afwijking op de efficiëntiefactor.
+**Terugvalschatting:** de 5 minuten (5/60 uur) voorkomt een schatting van `0` in de factorberekening. Elke noemenswaardige tijdsbesteding zonder formele schatting verschijnt daardoor direct als sterke afwijking op de efficiëntiefactor.
 
 ## 7. Uitgewerkt voorbeeld (alleen ter illustratie)
 Voorbeeld: handleiding en uitbreiding van geautomatiseerde tests voor de EfficiencyTool.
@@ -130,7 +130,7 @@ Voorbeeld: handleiding en uitbreiding van geautomatiseerde tests voor de Efficie
 
 **Totaal:** 16,50 + 9,00 = **25,50 uur**. Fase 2 wordt opnieuw ingeschat zodra fase 1 is afgerond; de 9,00 uur is dus een voorlopige waarde en de 25,50 uur een totaalprognose.
 
-**Risico-uren (staan buiten de Originele schatting):** +0,67 uur als het feestdagenbeleid verandert (1 regel documentatie van 10 min en 1 test van 30 min); +0,25 uur per uitvoertekst of foutmelding die na aanvang wijzigt.
+**Risico-uren (staan buiten de Originele schatting):** +0,67 uur als het feestdagenbeleid verandert (1 regel documentatie van 10 min en 1 test van 30 min); +0,08 uur (5 min, conform de normtijd in paragraaf 3) per uitvoertekst of foutmelding die na aanvang wijzigt.
 
 **Aannames:** specificaties en CLI-teksten zijn bevroren bij aanvang; reviewers reageren binnen 2 werkdagen; de bestaande testomgeving werkt en de bestaande testmethoden blijven ongewijzigd; er is toegang tot een Windows-omgeving.
 
@@ -141,7 +141,7 @@ Voorbeeld: handleiding en uitbreiding van geautomatiseerde tests voor de Efficie
 ## 8. Checklist voor de schatter
 - [ ] Het issue is opgedeeld in fases en deelproducten met meetbaar volume.
 - [ ] Elke eenheid heeft een normtijd uit paragraaf 3 (geen lege normtijd).
-- [ ] Een ontbrekende of nul-schatting van een nog niet gestarte fase of een issue is vervangen door de terugvalwaarde van 5 minuten (0,08 uur); bij een actieve of afgeronde fase is de `Originele schatting` ongewijzigd en staat de ontbrekende schatting als commentaar.
+- [ ] Een ontbrekende of nul-schatting van een nog niet gestarte fase of een issue is vervangen door de terugvalwaarde van 5 minuten (5/60 uur); bij een actieve of afgeronde fase is de `Originele schatting` ongewijzigd en staat de ontbrekende schatting als commentaar.
 - [ ] Subtotalen zijn herberekend en opgeteld.
 - [ ] De overhead van 20% is toegepast over de productietijd.
 - [ ] Risico-uren staan apart en niet in de Originele schatting.
